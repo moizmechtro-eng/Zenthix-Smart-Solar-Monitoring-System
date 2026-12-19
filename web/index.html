@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zenthix • Solar Panel Monitoring System</title>
+<meta name="description" content="Explore an ESP32-S3 solar tracker from Air University. Adjust the light, follow the panel, plot simulated sensor readings and compare monitoring plans.">
+<meta name="theme-color" content="#0b332c">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="model.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body id="overview">
+<a href="#workbench" class="skip">Skip to workbench</a>
+<header class="navbar"><div class="wrap navInner">
+<a class="logo" href="#overview" aria-label="Zenthix home"><img width="40" height="38" src="../assets/mark.svg" alt="">Zen<span>thix</span></a>
+<nav aria-label="Main" id="links"><a href="#overview" class="selected">Overview</a><a href="#workbench">Workbench</a><a href="#hardware">Hardware</a><a href="#plans">Plans</a><a href="../profile/team.html">Team</a></nav>
+<div class="navActions"><a class="btn green sm" href="#plans"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg> Go Premium</a><button type="button" class="square menu" aria-controls="links" aria-expanded="false" aria-label="Toggle navigation"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button></div>
+</div></header>
+<main>
+<section class="hero" aria-labelledby="headline">
+<div class="wrap heroInner">
+<div class="heroCopy">
+<div class="label bright">ESP32-S3 Solar Tracker</div>
+<h1 id="headline">Solar Panel<br><em>Monitoring System</em></h1>
+<p>Move the light and watch the panel follow. See how the angle of a solar panel changes its power output.</p>
+<div class="row actions"><a href="#workbench" class="btn yellow"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg> Launch workbench</a><a href="#hardware" class="btn ghost"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20v2"/><path d="M12 2v2"/><path d="M17 20v2"/><path d="M17 2v2"/><path d="M2 12h2"/><path d="M2 17h2"/><path d="M2 7h2"/><path d="M20 12h2"/><path d="M20 17h2"/><path d="M20 7h2"/><path d="M7 20v2"/><path d="M7 2v2"/><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg> Explore hardware</a></div>
+</div>
+<figure class="product">
+<svg class="blueprint" viewBox="0 0 600 410" fill="none" aria-hidden="true"><g stroke="currentColor"><circle cx="300" cy="216" r="221" stroke-dasharray="3 6"/><circle cx="300" cy="216" r="280" opacity=".3"/><path d="M0 207h600M300 0v410" stroke-dasharray="2 10"/><path d="M27 42h14m-7 -7v14M544 44h14m-7 -7v14M25 354h14m-7 -7v14M558 360h14m-7 -7v14"/></g></svg>
+<img src="../assets/tracker.webp" width="1536" height="1024" fetchpriority="high" alt="Illustration of the solar tracking prototype with a tilting panel on a plywood stand, a blue servo, paired light sensors, and an ESP32 board">
+<figcaption>Fig. 01 &nbsp;/&nbsp; Tracker prototype</figcaption>
+</figure>
+</div>
+</section>
+<div class="specs"><dl class="wrap specGrid">
+<div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20v2"/><path d="M12 2v2"/><path d="M17 20v2"/><path d="M17 2v2"/><path d="M2 12h2"/><path d="M2 17h2"/><path d="M2 7h2"/><path d="M20 12h2"/><path d="M20 17h2"/><path d="M20 7h2"/><path d="M7 20v2"/><path d="M7 2v2"/><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg> <dt>Controller</dt><dd>ESP32-S3</dd></div>
+<div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2h2"/><path d="m14.28 14-4.56 8"/><path d="m21 22-1.558-4H4.558"/><path d="M3 10v2"/><path d="M6.245 15.04A2 2 0 0 1 8 14h12a1 1 0 0 1 .864 1.505l-3.11 5.457A2 2 0 0 1 16 22H4a1 1 0 0 1-.863-1.506z"/><path d="M7 2a4 4 0 0 1-4 4"/><path d="m8.66 7.66 1.41 1.41"/></svg> <dt>Panel rating</dt><dd>6 V / 1 W</dd></div>
+<div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.341 6.484A10 10 0 0 1 10.266 21.85"/><path d="M3.659 17.516A10 10 0 0 1 13.74 2.152"/><circle cx="12" cy="12" r="3"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/></svg> <dt>Servo travel</dt><dd>0° – 75°</dd></div>
+<div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg> <dt>Institution</dt><dd>Air University</dd></div>
+</dl></div>
+<section class="wrap section" id="workbench" aria-labelledby="wb-title">
+<div class="sectionHead">
+<div><div class="label">Interactive demo</div><h2 id="wb-title">Telemetry workbench<span>.</span></h2></div>
+<div class="row simActions"><span class="badge" id="simBadge"><i></i>Browser simulation</span><button class="btn sm white" id="pause"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></svg> Pause</button><button class="square white" id="reset" title="Restart simulator" aria-label="Restart simulator"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button></div>
+</div>
+<p class="lead">Adjust the light source to see how the simulated ESP32 responds.</p>
+<div id="metrics">
+<article class="box metric v"><div class="metricTitle"><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg></span>Panel voltage</div><div class="nums"><strong id="mv">–</strong><small>V</small></div><svg aria-hidden="true" viewBox="0 0 100 36" preserveAspectRatio="none" id="sparkv"></svg></article>
+<article class="box metric i"><div class="metricTitle"><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg></span>Load current</div><div class="nums"><strong id="mi">–</strong><small>mA</small></div><svg aria-hidden="true" viewBox="0 0 100 36" preserveAspectRatio="none" id="sparki"></svg></article>
+<article class="box metric p"><div class="metricTitle"><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg></span>Panel power</div><div class="nums"><strong id="mp">–</strong><small>mW</small></div><svg aria-hidden="true" viewBox="0 0 100 36" preserveAspectRatio="none" id="sparkp"></svg></article>
+<article class="box metric e"><div class="metricTitle"><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 7-3 5h4l-3 5"/><path d="M14.856 6H16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.935"/><path d="M22 14v-4"/><path d="M5.14 18H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2.936"/></svg></span>Session energy</div><div class="nums"><strong id="me">–</strong><small>mWh</small></div><svg aria-hidden="true" viewBox="0 0 100 36" preserveAspectRatio="none" id="sparke"></svg></article>
+</div>
+<div class="bench">
+<article class="box chartcard">
+<header class="boxHead"><h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16v5"/><path d="M16 14v7"/><path d="M20 10v11"/><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"/><path d="M4 18v3"/><path d="M8 14v7"/></svg> Output history</h3>
+<label class="select"><select id="window" aria-label="Chart time window"><option value="30">Last 30 s</option><option value="60" selected>Last 60 s</option><option value="120">Last 120 s</option></select><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></label></header>
+<div class="chartarea">
+<div id="signals" class="seg" role="group" aria-label="Chart signal"><button data-key="p" aria-pressed="true">Power</button><button data-key="v" aria-pressed="false">Voltage</button><button data-key="i" aria-pressed="false">Current</button><button data-key="ab" aria-pressed="false">LDRs</button><button data-key="angle" aria-pressed="false">Angle</button></div>
+<div id="plotWrap"><canvas id="plot" tabindex="0" role="img" aria-label="Simulated output history"></canvas><output id="tip" hidden></output></div>
+<div class="row chartFoot"><span id="legend"></span><button class="textBtn" id="export"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg> Export CSV</button></div>
+</div>
+</article>
+<article class="box controls">
+<header class="boxHead"><h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></svg> Bench controls</h3><span class="mini">SIMULATOR</span></header>
+<div class="fields">
+<label class="slide">Light intensity <output id="lightValue" for="light">85%</output><input id="light" aria-label="Light intensity" type="range" min="0" max="100" value="85"></label>
+<label class="slide">Lamp direction <output id="directionValue" for="direction">48°</output><input id="direction" aria-label="Lamp direction" type="range" min="-15" max="90" value="48"></label>
+<div class="row split"><span>Tracker mode</span><div class="seg" role="group" aria-label="Tracker mode"><button id="auto" aria-pressed="true">Auto</button><button id="manual" aria-pressed="false">Manual</button></div></div>
+<label class="slide" id="manualField" hidden>Servo command <output id="manualValue" for="servo">0°</output><input id="servo" aria-label="Manual servo angle" type="range" min="0" max="75" value="0"></label>
+<label class="toggle">Cover the panel <input id="shade" type="checkbox" role="switch"></label>
+<label class="toggle">Disconnect INA219 <input id="fault" type="checkbox" role="switch"></label>
+</div></article>
+</div>
+<div class="box strip">
+<div><small>Tracking status</small><strong id="status">Starting</strong></div>
+<div><small>LDR A</small><strong id="a">–</strong><progress aria-label="LDR A" max="4095" id="aBar"></progress></div>
+<div><small>LDR B</small><strong id="b">–</strong><progress aria-label="LDR B" max="4095" id="bBar"></progress></div>
+<div><small>Servo angle</small><strong id="deg">0°</strong><progress aria-label="Servo position" max="75" id="angleBar"></progress></div>
+<div><small>LED / Output</small><strong><i class="led" id="led"></i><span id="out">–</span></strong></div>
+<div><small>ESP32 uptime</small><strong class="digits" id="time">00:00:00</strong></div>
+</div>
+<details class="box data"><summary><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3v18"/><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M21 9H3"/><path d="M21 15H3"/></svg> Session statistics &amp; data log <span id="count"></span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+<div class="detailsIn"><div id="stats"></div><div class="row split"><p>Latest 20 samples · Simulated time</p><button class="textBtn" id="csv2"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg> Download CSV</button></div>
+<div class="tableWrap" tabindex="0"><table><thead><tr><th>Time</th><th>V</th><th>mA</th><th>mW</th><th>mWh</th><th>LDR A</th><th>LDR B</th><th>Angle</th><th>Tracking</th></tr></thead><tbody id="log"></tbody></table></div>
+<p>Statistics and CSV cover the last 600 samples. Missing meter readings are excluded from averages.</p></div></details>
+<div class="hints">
+<details><summary><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg> How does the simulation work? <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>A virtual lamp supplies light to the panel and two sensors. The browser runs the tracking rules from our Arduino sketch. It opens with a two-minute sample run so you can inspect the chart immediately. Reset starts a fresh run at 0° with the four-second startup hold.</p><p>The meter model estimates voltage and current for a small LED load. Power equals volts × milliamps. Only forward current of at least 1.2 mA contributes to energy. These readings are illustrative and independent of physical hardware.</p></details>
+<details><summary><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg> What can I try in the lab? <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Move the lamp beyond 75° to reach the travel limit. Switch to Manual, move the servo away from the light, and compare the power trace. Cover the panel to see the dark hold, or disconnect the meter to see a gap in the graph while tracking continues.</p></details>
+</div>
+</section>
+<section class="tint" id="hardware"><div class="wrap section">
+<div class="sectionHead"><div><div class="label">Engineering</div><h2>Inside the tracker<span>.</span></h2></div>
+<a href="#workbench" class="textBtn">Back to controls <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
+<p class="lead">Follow the signal from the light sensors to the display.</p>
+<div class="hardware">
+<div class="drawing">
+<div class="row split"><span>TRACKER SIDE VIEW</span><span id="figureState">AUTO</span></div>
+<svg viewBox="0 0 500 260" role="img" aria-label="Side view of the simulated panel and lamp, updated from the bench controls">
+<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" stroke="#a8d4bf" stroke-opacity=".11" fill="none"/></pattern></defs>
+<rect width="500" height="260" fill="url(#grid)"/>
+<g fill="none" stroke="#8cb2a1"><path d="M105 184A145 145 0 0 1 395 184" stroke-dasharray="3 6"/><path d="M250 184V29" stroke-dasharray="4 4"/><path d="M120 244H380"/></g>
+<g id="lampGroup"><path d="M245 57L183 185H317L255 57Z" fill="#ffd164" opacity=".17"/><path d="M250 66V176" stroke="#ffcc55" stroke-dasharray="5 5"/><circle cx="250" cy="39" r="26" fill="#ffce60" opacity=".15"/><circle cx="250" cy="39" r="13" fill="#ffd164"/><path d="M250 16v5m0 36v5m18-23h5m-46 0h5m2-16 4 4m24 24 4 4m0-32-4 4m-24 24-4 4" stroke="#ffd164" stroke-width="2"/></g>
+<path d="M235 244l9-60h12l9 60M200 244h100" stroke="#96c4a6" stroke-width="4" fill="#315b4b"/>
+<g id="panelGroup"><rect x="162" y="169" height="16" width="176" rx="4" stroke="#dbf6e8" stroke-width="2" fill="#34679b"/><path d="M184 170v14m22-14v14m22-14v14m22-14v14m22-14v14m22-14v14m22-14v14" stroke="#cde4ff"/><rect x="234" y="163" width="12" height="5" rx="2" fill="#ffac4d"/><rect x="254" y="163" width="12" height="5" rx="2" fill="#ffac4d"/><path d="M250 148v21" stroke="#e0ead5" stroke-width="3"/></g>
+<circle cx="250" cy="184" r="9" fill="#0c372d" stroke="#b7d6b8" stroke-width="3"/>
+</svg>
+<div class="figureValues"><span>Lamp <b id="lampRead"></b></span><span>Servo <b id="servoRead"></b></span><span>Offset <b id="errorRead"></b></span></div>
+</div>
+<div class="parts">
+<div role="group" aria-label="Hardware component" id="partTabs" class="seg"><button aria-pressed="true">Tracking</button><button aria-pressed="false">Meter</button><button aria-pressed="false">Display</button></div>
+<div class="part"><h3>One axis, two light sensors</h3><p>A divider casts a shadow on the two light-dependent resistors. When A is brighter, the servo angle increases. When B is brighter, it decreases. As the readings converge, the motor takes slower steps to settle.</p>
+<dl><div><dt>Light sensors A / B</dt><dd>GPIO 4 / 5</dd></div><div><dt>SG90 servo</dt><dd>GPIO 6 · 50 Hz</dd></div><div><dt>Fast / fine step</dt><dd>30 / 100 ms per °</dd></div></dl></div>
+<div class="part" hidden><h3>From current to energy</h3><p>The INA219 measures voltage and current through the panel’s load. The ESP32 calculates power and adds up energy over time. A green LED turns on at 2.5 mA and turns off at 1.5 mA to prevent flicker.</p>
+<dl><div><dt>Power monitor</dt><dd>INA219 · 0x40</dd></div><div><dt>Meter interval</dt><dd>250 ms</dd></div><div><dt>Green LED</dt><dd>GPIO 7</dd></div></dl></div>
+<div class="part" hidden><h3>On the board and in the browser</h3><p>The OLED shares the I²C bus with the meter. Both the display and the local dashboard update every second. For physical readings, connect to the tracker's Wi-Fi and open 192.168.4.1 in your browser.</p>
+<dl><div><dt>OLED</dt><dd>SH1106G · 128 × 64</dd></div><div><dt>Display address</dt><dd>0x3C or 0x3D</dd></div><div><dt>SDA / SCL</dt><dd>GPIO 8 / 9</dd></div></dl></div>
+</div>
+</div>
+</div></section>
+<section class="wrap section" id="plans">
+<div class="center"><div class="label">Monitoring plans</div><h2>Free or Premium<span>?</span></h2><p class="lead">Run a single experiment for free or compare performance across a month.</p></div>
+<div class="prices">
+<article class="box plan">
+<div class="planTitle"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg> <h3>Free</h3></div>
+<div class="price"><span>PKR</span> 0 <small>/ month</small></div>
+<p>For students exploring the tracker.</p>
+<a class="btn white" href="#workbench">Use free workbench <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+<ul><li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Simulated voltage, current, power and energy</li><li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Automatic tracking and manual controls</li><li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Five graphs with up to 120 seconds of history</li><li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Session statistics and CSV export</li></ul>
+</article>
+<article class="box plan plus">
+<div class="planTitle"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg> <h3>Premium</h3><span>Lab plan</span></div>
+<div class="price"><span>PKR</span> 300 <small>/ month</small></div>
+<p>For labs comparing repeated experiments.</p>
+<a class="btn yellow" href="#workbench">Try the workbench <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+<ul><li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Everything in Free</li><li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 30-day history and daily energy reports</li><li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Monthly analysis and printable PDF reports</li><li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Remote device monitoring <small>Planned</small></li></ul>
+</article>
+</div>
+<div class="comparison">
+<div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 17V9"/><path d="M18 17V5"/><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M8 17v-3"/></svg> <div><strong>Try the Premium report</strong><p>Explore 30 days of simulated lab data, including daily energy and monthly trends.</p></div></div>
+<button class="btn green" id="preview"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M8 18v-1"/><path d="M12 18v-6"/><path d="M16 18v-3"/></svg> Preview report</button>
+</div>
+<details class="compare box"><summary><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/></svg> Compare all features <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+<table><thead><tr><th>Monitoring feature</th><th>Free</th><th>Premium</th></tr></thead><tbody>
+<tr><td>Simulated readings and graphs</td><td>Included</td><td>Included</td></tr>
+<tr><td>Servo and light controls</td><td>Included</td><td>Included</td></tr>
+<tr><td>CSV downloads</td><td>Session</td><td>Session + daily</td></tr>
+<tr><td>History</td><td>600 samples</td><td>30 days</td></tr>
+<tr><td>Daily and monthly reports</td><td>—</td><td>Included</td></tr>
+<tr><td>Print or save reports as PDF</td><td>—</td><td>Included</td></tr>
+<tr><td>Remote ESP32 connection</td><td>—</td><td>Planned</td></tr>
+</tbody></table></details>
+<p class="note center">Classroom preview only. No payments are collected here. The Premium preview uses sample data. Cloud history and remote device access are proposed features.</p>
+</section>
+</main>
+<footer id="team">
+<div class="wrap"><div class="footGrid">
+<div><a class="logo" href="#overview"><img src="../assets/mark.svg" width="37" height="35" alt="">Zen<span>thix</span></a><p>Air University<br>Department of Mechatronics Engineering</p><a class="portfolioLink" href="../profile/team.html">Team portfolio <span aria-hidden="true">→</span></a></div>
+<div><span class="mini">Software and website</span><strong><a class="personLink" href="../profile/abdul-moiz.html" aria-label="Abdul Moiz’s portfolio">Abdul Moiz<span aria-hidden="true"> ↗</span></a></strong></div>
+<div><span class="mini">Team members</span><strong><a class="personLink" href="../profile/noor-ul-huda.html" aria-label="Noor Ul Huda’s portfolio">Noor Ul Huda<span aria-hidden="true"> ↗</span></a></strong><strong><a class="personLink" href="../profile/wisaal-hussain.html" aria-label="Wisaal Hussain’s portfolio">Wisaal Hussain<span aria-hidden="true"> ↗</span></a></strong></div>
+<a href="#overview" class="btn sm ghost">Back to top <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></a></div>
+<div class="footLine">Zenthix · Solar Panel Monitoring System <span>University project · Simulated data</span></div>
+</div></footer>
+<dialog id="report" aria-labelledby="reportTitle">
+<div class="reportIn"><header class="row split"><div class="label">Premium preview</div><button id="closeReport" aria-label="Close report" class="square white"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></header>
+<h2 id="reportTitle">Energy report<span>.</span></h2><p id="dateRange"></p>
+<div id="totals"></div><div id="bars" aria-label="Daily energy, select a bar to inspect the day"></div><div id="dayDetail"></div>
+<p class="note">Generated from 30 example days of lab use. These figures are separate from your current session.</p>
+<div class="row actions"><button id="print" class="btn green"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg> Print / Save PDF</button><button class="btn white" id="dailyCSV"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg> Daily CSV</button></div>
+</div></dialog>
+
+<dialog id="resetDialog" aria-labelledby="resetHead"><div class="reportIn"><h3 id="resetHead">Restart the simulation?</h3><p>This clears the current session, including its readings and energy total. Export a CSV first if you want to keep them.</p><div class="row actions"><button class="btn white" id="cancel">Cancel</button><button class="btn green" id="restart">Restart</button></div></div></dialog>
+<template id="playIcon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg> Resume</template><template id="pauseIcon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></svg> Pause</template>
+</body></html>
