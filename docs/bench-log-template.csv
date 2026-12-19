@@ -1,0 +1,1 @@
+run_id,date,firmware_revision,light_position,ldr_a,ldr_b,command_deg,measured_deg,volts,current_mA,power_mW,reference_meter_mW,tracking_state,elapsed_s,notes
