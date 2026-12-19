@@ -1,0 +1,20 @@
+# Private settings and local records
+secrets.h
+.env
+.env.*
+*.pem
+*.key
+.netlify/
+private/
+bench-log-filled*.csv
+# Local tools and generated files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+node_modules/
+build/
+*.bin
+*.elf
+*.hex
+*.zip
